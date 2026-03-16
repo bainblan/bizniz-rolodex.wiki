@@ -1,5 +1,5 @@
 The projects database design and specifications:
-![SWE_Buisness_Card_Database_Design](https://github.com/user-attachments/assets/f64f71fc-bec7-4dc7-9008-f95800d5f7ed)
+![DFFFEC6B-E140-46E2-81C0-E9E49DB2C3C9_1_201_a](https://github.com/user-attachments/assets/2abcda08-d110-4338-b071-c69003a100dd)
 -Each user has exactly one account.
 -Each user has exactly one public profile card.
 -Each user can have many links.
