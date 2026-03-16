@@ -1,35 +1,35 @@
 The projects database design and specifications:
 ![DFFFEC6B-E140-46E2-81C0-E9E49DB2C3C9_1_201_a](https://github.com/user-attachments/assets/2abcda08-d110-4338-b071-c69003a100dd)
--Each user has exactly one account.
--Each user has exactly one public profile card.
--Each user can have many links.
--Each user has one QR code.
--Each user has one rolodex. A rolodex is represented by all Rolodex_entries where owner_user_id = that user
--A user cannot save the same other user more than once.
--A user cannot save themselves in their own rolodex.
--A successful exchange between authenticated users creates two rolodex entries, one in each direction.
--Scans involving an anonymous session do not become exchanges until login or signup completes.
-U-sers.email must be unique and cannot be null.
--Every User_Profiles row must reference exactly one existing user through user_id. A user may have at most one profile.
--User_Profiles.public_slug must be unique and cannot be null. This slug is the public-facing identifier for the user’s profile URL.
--User_Profiles.created_at and User_Profiles.updated_at must always be populated. These metrics will be displayed to the user. 
--Every Profile_links row must reference exactly one existing user through user_id.
--Profile_links.url, and Profile_links.display_order cannot be null.
--Each user’s profile links must have unique display positions. Enforce with UNIQUE (user_id, display_order).
--Every Card_Customizations row must reference exactly one existing user through user_id. A user may have at most one customization row.
--Card_Customizations.background_color, text_color, and accent_color will use DEFAULT values.
--Every Qr_Codes row must reference exactly one existing user through user_id. A user may have at most one QR code row.
--Qr_Codes.qr_token must be unique and cannot be null.
--Every Rolodex_Entries row must reference exactly one owner user and exactly one scanned user.
--A user cannot have duplicate rolodex entries for the same other user. Enforce with UNIQUE (owner_user_id, scanned_user_id).
--A user cannot save themselves in their own rolodex. Enforce with CHECK (owner_user_id <> scanned_user_id).
--Rolodex_Entries.created_at must always be populated.
--Rolodex_Entries.source_scan_id is optional to account for adding via search. If present, the entry must reference a valid scan event.
--Every Scan_Events row must reference the user whose profile was scanned.
--Scan_Events.scanner_user_id can be null to support anonymous scanning.
--A scan event must be traceable either to a known scanner or to an anonymous session. Require scanner_user_id IS NOT NULL OR anonymous_session_token IS NOT NULL.
--Scan_Events.scan_timestamp must always be populated.
--Scan_Events.exchange_completed must always have a value and should default to FALSE.
--A successful authenticated exchange must create two rolodex entries: one entry from scanner to scanned user, and one entry from scanned user to scanner.
--Anonymous scans must not create a reciprocal rolodex exchange until the anonymous scanner completes login or signup.
--Deleting a user should cascade-delete dependent profile, profile link, customization, QR, and rolodex records. If a referenced scan event is deleted, Rolodex_Entries.source_scan_id should be set to null rather than deleting the rolodex entry.
+-Each user has exactly one account.  
+-Each user has exactly one public profile card.  
+-Each user can have many links.  
+-Each user has one QR code.  
+-Each user has one rolodex. A rolodex is represented by all Rolodex_entries where owner_user_id = that user. 
+-A user cannot save the same other user more than once.  
+-A user cannot save themselves in their own rolodex.  
+-A successful exchange between authenticated users creates two rolodex entries, one in each direction.  
+-Scans involving an anonymous session do not become exchanges until login or signup completes.  
+U-sers.email must be unique and cannot be null.  
+-Every User_Profiles row must reference exactly one existing user through user_id. A user may have at most one profile.  
+-User_Profiles.public_slug must be unique and cannot be null. This slug is the public-facing identifier for the user’s profile URL.  
+-User_Profiles.created_at and User_Profiles.updated_at must always be populated. These metrics will be displayed to the user.  
+-Every Profile_links row must reference exactly one existing user through user_id.  
+-Profile_links.url, and Profile_links.display_order cannot be null.  
+-Each user’s profile links must have unique display positions. Enforce with UNIQUE (user_id, display_order).  
+-Every Card_Customizations row must reference exactly one existing user through user_id. A user may have at most one customization row.  
+-Card_Customizations.background_color, text_color, and accent_color will use DEFAULT values.  
+-Every Qr_Codes row must reference exactly one existing user through user_id. A user may have at most one QR code row.  
+-Qr_Codes.qr_token must be unique and cannot be null.  
+-Every Rolodex_Entries row must reference exactly one owner user and exactly one scanned user.  
+-A user cannot have duplicate rolodex entries for the same other user. Enforce with UNIQUE (owner_user_id, scanned_user_id).  
+-A user cannot save themselves in their own rolodex. Enforce with CHECK (owner_user_id <> scanned_user_id).  
+-Rolodex_Entries.created_at must always be populated.  
+-Rolodex_Entries.source_scan_id is optional to account for adding via search. If present, the entry must reference a valid scan event.  
+-Every Scan_Events row must reference the user whose profile was scanned.  
+-Scan_Events.scanner_user_id can be null to support anonymous scanning.  
+-A scan event must be traceable either to a known scanner or to an anonymous session. Require scanner_user_id IS NOT NULL OR anonymous_session_token IS NOT NULL.  
+-Scan_Events.scan_timestamp must always be populated.  
+-Scan_Events.exchange_completed must always have a value and should default to FALSE.  
+-A successful authenticated exchange must create two rolodex entries: one entry from scanner to scanned user, and one entry from scanned user to scanner.  
+-Anonymous scans must not create a reciprocal rolodex exchange until the anonymous scanner completes login or signup.  
+-Deleting a user should cascade-delete dependent profile, profile link, customization, QR, and rolodex records. If a referenced scan event is deleted, Rolodex_Entries.source_scan_id should be set to null rather than deleting the rolodex entry.  
