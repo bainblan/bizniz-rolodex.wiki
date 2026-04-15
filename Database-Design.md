@@ -1,25 +1,15 @@
 The projects database design and specifications:
-<img width="861" height="861" alt="SWE_Buisness_Card_Database_Design2 drawio" src="https://github.com/user-attachments/assets/d353b35f-021d-4069-ba7a-63213c278bb6" />
+<img width="852" height="622" alt="SWE_Buisness_Card_Database_Design drawio" src="https://github.com/user-attachments/assets/d1be8b65-a3ca-4f2d-b0b9-3f3b1c9f0d6f" />
 -Each user has exactly one account.  
 -Each user has exactly one public profile card.  
--Each user can have many links.  
+-Each user can have one link.  
 -Each user has one QR code.  
 -Each user has one rolodex. A rolodex is represented by all Rolodex_entries where owner_user_id = that user. 
--A user cannot save the same other user more than once.  
--A user cannot save themselves in their own rolodex.  
 -A successful exchange between authenticated users creates two rolodex entries, one in each direction.  
 -Scans involving an anonymous session do not become exchanges until login or signup completes.  
-U-sers.email must be unique and cannot be null.  
 -Every User_Profiles row must reference exactly one existing user through user_id. A user may have at most one profile.  
 -User_Profiles.public_slug must be unique and cannot be null. This slug is the public-facing identifier for the user’s profile URL.  
--User_Profiles.created_at and User_Profiles.updated_at must always be populated. These metrics will be displayed to the user.  
--Every Profile_links row must reference exactly one existing user through user_id.  
--Profile_links.url, and Profile_links.display_order cannot be null.  
--Each user’s profile links must have unique display positions. Enforce with UNIQUE (user_id, display_order).  
--Every Card_Customizations row must reference exactly one existing user through user_id. A user may have at most one customization row.  
--Card_Customizations.background_color, text_color, and accent_color will use DEFAULT values.  
--Every Qr_Codes row must reference exactly one existing user through user_id. A user may have at most one QR code row.  
--Qr_Codes.qr_token must be unique and cannot be null.  
+-User_Profiles.created_at and User_Profiles.updated_at must always be populated. These metrics will be displayed to the user.    
 -Every Rolodex_Entries row must reference exactly one owner user and exactly one scanned user.  
 -A user cannot have duplicate rolodex entries for the same other user. Enforce with UNIQUE (owner_user_id, scanned_user_id).  
 -A user cannot save themselves in their own rolodex. Enforce with CHECK (owner_user_id <> scanned_user_id).  
