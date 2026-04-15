@@ -1,5 +1,5 @@
 The projects database design and specifications:
-<img width="852" height="622" alt="SWE_Buisness_Card_Database_Design drawio" src="https://github.com/user-attachments/assets/d1be8b65-a3ca-4f2d-b0b9-3f3b1c9f0d6f" />
+<img width="852" height="622" alt="SWE_Buisness_Card_Database_Design drawio" src="https://github.com/user-attachments/assets/7a262546-fa40-4c0c-bc96-932127747829" />
 -Each user has exactly one account.  
 -Each user has exactly one public profile card.  
 -Each user can have one link.  
